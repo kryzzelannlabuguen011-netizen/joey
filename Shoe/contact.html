@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shoes-Labs | Contact Us</title>
+  <style>
+    /* RESET & BASE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-image: url('q2.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      font-family: 'Poppins', Arial, sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVIGATION BAR */
+    nav {
+      width: 100%;
+      background: rgba(45, 52, 54, 0.9);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      justify-content: flex-start; /* Align links to the left */
+      align-items: center;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      position: relative;
+    }
+
+    li a {
+      display: block;
+      color: #fff;
+      padding: 15px 25px;
+      text-decoration: none;
+      font-size: 1.05em;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    li a:hover {
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      transform: translateY(-2px);
+      border-radius: 5px;
+    }
+
+    /* CONTACT CONTAINER */
+    .contact-section {
+      background: rgba(255, 255, 255, 0.9);
+      max-width: 500px;
+      margin: 80px auto;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+      color: #2c3e50;
+      animation: fadeIn 1s ease-in-out;
+      text-align: center;
+         }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1em;
+      padding: 10px 18px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      margin-right: 15px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .contact-section h2 {
+      color: #2c3e50;
+      font-size: 1.8em;
+      font-weight: 700;
+      margin-bottom: 20px;
+      border-bottom: 3px solid #3498db;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .contact-info {
+      text-align: left;
+      line-height: 2;
+      font-size: 1.05em;
+    }
+
+    .contact-info p {
+      margin: 10px 0;
+    }
+
+    .contact-info strong {
+      display: inline-block;
+      width: 90px;
+      color: #2980b9;
+    }
+
+    .contact-section a {
+      color: #3498db;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-section a:hover {
+      color: #1b6ca8;
+      text-decoration: underline;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: left;
+      padding: 20px 5%;
+      background: rgba(0, 0, 0, 0.8);
+      color: #ccc;
+      margin-top: auto;
+      font-size: 0.95em;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      letter-spacing: 0.5px;
+    }
+
+    footer span {
+      color: #3498db;
+      font-weight: 600;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 600px) {
+      ul {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      li a {
+        padding: 12px 15px;
+      }
+
+      .contact-section {
+        width: 90%;
+        padding: 25px;
+      }
+
+      .contact-info strong {
+        width: 75px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVIGATION BAR -->
+  <nav>
+      <a href="Home.html">🏠 Home</a>
+  </nav>
+
+  <!-- CONTACT SECTION -->
+  <div class="contact-section">
+    <h2>Contact Us</h2>
+    <div class="contact-info">
+      <p><strong>Email:</strong> <a href="mailto:shoelabsagain@gmail.com">shoelabsagain@gmail.com</a></p>
+      <p><strong>Phone:</strong> <a href="tel:+639060435754">+63 906 043 5754</a></p>
+      <p><strong>Address:</strong> <a href="https://www.facebook.com/share/g/162eDwcXbj/" target="_blank">Divinan,Jones</a></p>
+      <p><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1EkfzNXxiK/" target="_blank">Shoe'Labs Again</a></p>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Shoe Store</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      color: #fff;
+      background-color: #000;
+      overflow: hidden;
+    }
+
+    .bg-image {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.12);
+      z-index: -1;
+    }
+
+    /* NAVIGATION BAR */
+    nav {
+      background-color: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+
+    nav li a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 16px 22px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav li a:hover {
+      background-color: #00adb5;
+    }
+
+    /* LEFT BUTTON (MEN) */
+    .left-buttons {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+    }
+
+    /* RIGHT BUTTON (WOMEN) */
+    .right-buttons {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+    }
+
+    .btn {
+      background-color: #00adb5;
+      padding: 12px 28px;
+      border-radius: 10px;
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #008a92;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <img src="download (3).jpg" class="bg-image">
+
+  <nav>
+    <ul>
+      <li><a href="Home.html">Home</a></li>
+      <li><a href="Items.html">Items</a></li>
+      <li><a href="Feedback.html">Feedback</a></li>
+    </ul>
+  </nav>
+
+  <!-- MEN LEFT -->
+  <div class="left-buttons">
+    <a href="boys.html" class="btn">Men</a>
+  </div>
+
+  <!-- WOMEN RIGHT -->
+  <div class="right-buttons">
+    <a href="girls.html" class="btn">Women</a>
+  </div>
+
+</body>
+</html>

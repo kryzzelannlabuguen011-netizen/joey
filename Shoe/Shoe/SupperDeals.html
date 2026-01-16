@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Sales — Holiday Minimalist Collection</title>
+
+  <style>
+    :root {
+      --bg: #fefefe;
+      --text: #111;
+      --muted: #666;
+      --card: #ffffff;
+      --accent: #ff4d4d;
+      --radius: 22px;
+      --line: #e6e6e6;
+      --hover: #fafafa;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #ffffff, #ffe5e5);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 10;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      background:#00c2d1;
+    }
+
+    /* SNOW */
+    .snow span {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.85;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 0 4px white);
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) scale(1); }
+      100% { transform: translateY(110vh) scale(1.2); }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 50px 24px;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 100px 20px;
+      background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('/mnt/data/45c9ea9e-4132-422a-8887-8b9e74c61ad8.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 22px;
+      color: white;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.7);
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: 50px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    /* PRODUCT GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 35px;
+      margin-top: 35px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--line);
+      transition: 0.35s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+      background: #ffffff;
+    }
+
+    .card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      transition: 0.4s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .sale-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #ff2a4d;
+      color: white;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 8px;
+      animation: glow 1.7s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 4px #ff2a4d; }
+      to   { box-shadow: 0 0 12px #ff2a4d; }
+    }
+
+    .discount {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #ffa600;
+      color: white;
+      padding: 7px 11px;
+      font-weight: 700;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .title {
+      margin-top: 12px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .price {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .new-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: #000;
+    }
+    .old-price {
+      color: #999;
+      font-size: 15px;
+      text-decoration: line-through;
+    }
+
+    .cart-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px 0;
+      background: #000;
+      color: white;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .cart-btn:hover {
+      background: #00b8c9;
+      transform: scale(1.04);
+    }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="snow"></div>
+  <script>
+    for (let i = 0; i < 45; i++) {
+      let s = document.createElement("span");
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.animationDuration = 2.2 + Math.random() * 4 + "s";
+      s.style.opacity = Math.random();
+      s.style.width = s.style.height = 5 + Math.random() * 7 + "px";
+      document.querySelector(".snow").appendChild(s);
+    }
+  </script>
+
+  <header>
+    <div class="logo">SuperSales</div>
+    <nav>
+      <a href="Home.html">Home</a>
+      <a href="BOY AND GIRL.html">Items</a>
+      <a href="Cart.html">Cart 🛒</a>
+      <a href="Feedback.html">Feedback</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <h1>Holiday Super Sale Collection 🎄</h1>
+      <p>Exclusive minimalist designs — up to 40% OFF this season!</p>
+    </section>
+
+<style>
+  /* CHRISTMAS LIGHTS EFFECT */
+  .lights {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+  }
+  .lights span {
+    width: 18px;
+    height: 28px;
+    background: red;
+    border-radius: 50%;
+    animation: glow 1.4s infinite alternate;
+    box-shadow: 0 0 8px rgba(255,0,0,0.7);
+  }
+  .lights span:nth-child(2n) {
+    background: yellow;
+    animation-delay: .3s;
+    box-shadow: 0 0 8px rgba(255,255,0,0.7);
+  }
+  .lights span:nth-child(3n) {
+    background: lime;
+    animation-delay: .6s;
+    box-shadow: 0 0 8px rgba(0,255,0,0.7);
+  }
+
+  @keyframes glow {
+    from { transform: scale(.9); opacity: .8; }
+    to   { transform: scale(1.15); opacity: 1; }
+  }
+</style>
+
+
+    <section id="products" class="grid"></section>
+  </div>
+
+  <footer>© 2025 SuperSales — Holiday Minimalist Shoe Experience</footer>
+
+  <script>
+    const products = [
+      { name: "Breathable Men Shoes", newPrice: 999, oldPrice: 1299, discount: "23%", img: "images/Braethble.jpg" },
+      { name: "Minimalist Men's Sneakers", newPrice: 1199, oldPrice: 1499, discount: "20%", img: "images/Sneakers2.jpg" },
+      { name: "Elegant Red Heels", newPrice: 1499, oldPrice: 1899, discount: "21%", img: "images/Heels1.jpg" },
+      { name: "Black Stiletto Heels", newPrice: 1699, oldPrice: 2099, discount: "19%", img: "images/Heels2.jpg" }
+    ];
+
+    const grid = document.querySelector("#products");
+
+    products.forEach((p, i) => {
+      grid.innerHTML += `
+        <div class="card">
+          <div class="sale-badge">SALE</div>
+          <div class="discount">-${p.discount}</div>
+          <img src="${p.img}" alt="${p.name}" />
+          <div class="title">${p.name}</div>
+          <div class="price">
+            <span class="new-price">₱${p.newPrice}</span>
+            <span class="old-price">₱${p.oldPrice}</span>
+          </div>
+          <button class="cart-btn" onclick="addToCart(${i})">Add to Cart</button>
+        </div>
+      `;
+    });
+
+    function addToCart(id) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(products[id]);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert("Added to Cart!");
+    }
+  </script>
+</body>
+</html>
